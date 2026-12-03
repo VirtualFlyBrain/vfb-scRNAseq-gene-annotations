@@ -1,5 +1,6 @@
 """ROBOT templates for the FlyBase stocks, strains and genetic entities that
-vfb-scRNAseq's Samples link (its metadata/FlyBase_entity_list.txt), so VFB can
+vfb-scRNAseq's and vfb-EPseq-ontology's Samples link (each repo's
+metadata/FlyBase_entity_list.txt, combined by the Makefile), so VFB can
 show their names and tell them apart.
 
 - Genetic entities (FBal / FBti / FBtp / FBco) are Chado features: the same

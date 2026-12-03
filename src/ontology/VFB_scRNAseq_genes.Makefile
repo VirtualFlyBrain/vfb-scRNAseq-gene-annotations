@@ -60,16 +60,18 @@ $(TMPDIR)/vfb-RNAseq-genes.txt: | $(TMPDIR)
 	rm $(TMPDIR)/vfb-scRNAseq-new-genes.txt $(TMPDIR)/vfb-EPseq-new-genes.txt
 
 # FlyBase stocks (FBst), strains (FBsn) and genetic entities (FBal / FBti / FBtp /
-# FBco) that vfb-scRNAseq's Samples link, labelled and typed from FlyBase Chado so VFB
+# FBco) that vfb-scRNAseq's and vfb-EPseq-ontology's Samples link (each repo's
+# metadata/FlyBase_entity_list.txt), labelled and typed from FlyBase Chado so VFB
 # shows their names (stocks: FBsv 'living stock', whose FBsv classes come from Chado
 # too as FBsv is not published; strains: GENO 'strain or breed'). Ids
 # that VFB_drivers already defines are left to it, so none gets a second label.
 $(TMPDIR)/FB_entity_list.txt: | $(TMPDIR)
 	wget -O $(TMPDIR)/vfb-scRNAseq-FB-entities.txt https://raw.githubusercontent.com/VirtualFlyBrain/vfb-scRNAseq/main/metadata/FlyBase_entity_list.txt &&\
+	wget -O $(TMPDIR)/vfb-EPseq-FB-entities.txt https://raw.githubusercontent.com/VirtualFlyBrain/vfb-EPseq-ontology/main/metadata/FlyBase_entity_list.txt &&\
 	wget -O $(TMPDIR)/VFB_drivers.owl http://virtualflybrain.org/data/VFB/OWL/VFB_drivers.owl &&\
 	grep -oE 'FB(st|sn|al|ti|tp|co)[0-9]{7}' $(TMPDIR)/VFB_drivers.owl | sort -u > $(TMPDIR)/VFB_drivers_ids.txt &&\
-	sort -u $(TMPDIR)/vfb-scRNAseq-FB-entities.txt | comm -23 - $(TMPDIR)/VFB_drivers_ids.txt > $@ &&\
-	rm $(TMPDIR)/vfb-scRNAseq-FB-entities.txt $(TMPDIR)/VFB_drivers.owl $(TMPDIR)/VFB_drivers_ids.txt
+	cat $(TMPDIR)/vfb-scRNAseq-FB-entities.txt $(TMPDIR)/vfb-EPseq-FB-entities.txt | sort -u | comm -23 - $(TMPDIR)/VFB_drivers_ids.txt > $@ &&\
+	rm $(TMPDIR)/vfb-scRNAseq-FB-entities.txt $(TMPDIR)/vfb-EPseq-FB-entities.txt $(TMPDIR)/VFB_drivers.owl $(TMPDIR)/VFB_drivers_ids.txt
 
 $(TMPDIR)/FB_entities.owl: get_vfb_code install_requirements $(TMPDIR)/FB_entity_list.txt | $(REPORTDIR)
 	my-venv/bin/python3 $(SCRIPTSDIR)/entity_template_runner.py &&\
