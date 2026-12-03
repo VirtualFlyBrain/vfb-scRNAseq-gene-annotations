@@ -103,9 +103,10 @@ chado.flybase.org).
 
 3. Check the build: no errors at the end of the log, the class count is about the
     same as the last release or larger (`grep -c '<owl:Class rdf:about' VFB_scRNAseq_genes.owl`),
-    new entities have FlyBase labels, and `reports/missing_FBgns.txt` and
-    `reports/missing_FB_entities.txt` list any gene or entity ids FlyBase doesn't have
-    (normally none).
+    new entities have FlyBase labels, and look at `reports/missing_FBgns.txt` and
+    `reports/missing_FB_entities.txt`: gene or entity ids the Chado copy used doesn't
+    have, so they get no labels. Ids from a FlyBase release newer than the Chado copy
+    turn up here until it is updated.
 
 4. Commit the release files and open a PR titled `release files YYYY-MM-DD`:
 
