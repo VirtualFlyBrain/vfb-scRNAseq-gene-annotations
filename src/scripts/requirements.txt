@@ -1,7 +1,7 @@
 pandas
 requests
 pymysql
-psycopg2-binary
+psycopg2-binary>=2.9.13  # bundles libpq 17, needed for VFB's Chado copy on port 443 (sslnegotiation=direct)
 pandas
 pandasql
 pysolr
