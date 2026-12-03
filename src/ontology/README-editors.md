@@ -74,76 +74,68 @@ the ontology starter kit. It is safe to remove these.
 
 ## Release Manager notes
 
-You should only attempt to make a release AFTER the edit version is
-committed and pushed, AND the travis build passes.
+A release rebuilds the gene and FlyBase entity annotations from their sources and
+commits the release files. Make one when the inputs have changed: new genes in
+vfb-scRNAseq's or vfb-EPseq-ontology's `expression/FBgn_list.txt`, new entities in
+either repo's `metadata/FlyBase_entity_list.txt`, or a new FlyBase release. The build
+reads those lists from each repo's `main`, so merge the source PRs first.
 
-These instructions assume you have
-[docker](https://www.docker.com/get-docker). This folder has a script
-[run.sh](run.sh) that wraps docker commands.
+You need [docker](https://www.docker.com/get-docker) (for the ODK image, which
+[run.sh](run.sh) wraps) and access to FlyBase Chado (VFB's copy, else
+chado.flybase.org).
 
-to release:
+1. Branch from an up-to-date `main`, named for the date:
 
-first type
+        git checkout main && git pull
+        git checkout -b release_YYYY-MM-DD
 
-    git branch
+2. Build:
 
-to make sure you are on master
+        cd src/ontology
+        sh run_release.sh
 
-    cd src/ontology
-    sh run.sh make all
+    This runs `make prepare_release_notest -B` in the ODK container and copies
+    `VFB_scRNAseq_genes.owl`, `VFB_scRNAseq_genes-base.owl` and
+    `VFB_scRNAseq_genes-full.owl` to the top level. Their `owl:versionIRI` ends with
+    today's date. `run.sh` runs docker with a terminal (`-it`): where there is none
+    (e.g. a script or an agent) it stops with "cannot attach stdin to a TTY-enabled
+    container"; run it as `script -q /dev/null sh run_release.sh < /dev/null` instead.
 
-If this looks good type:
+3. Check the build: no errors at the end of the log, the class count is about the
+    same as the last release or larger (`grep -c '<owl:Class rdf:about' VFB_scRNAseq_genes.owl`),
+    new entities have FlyBase labels, and the log has no "some FBgns not found"
+    warning. Ids FlyBase Chado doesn't have get no labels; they are listed in
+    `reports/missing_FB_entities.txt` (rewritten every build) and
+    `reports/missing_FBgns.txt`, which is only written when a gene is missing, so an
+    old copy can be left from an earlier build: check its date.
 
-    sh run.sh make prepare_release
+4. Commit the release files and open a PR titled `release files YYYY-MM-DD`:
 
-This generates derived files such as VFB_scRNAseq_genes.owl and VFB_scRNAseq_genes.obo and places
-them in the top level (../..).
+        git add ../../VFB_scRNAseq_genes*.owl VFB_scRNAseq_genes-edit.owl imports/merged_import.owl
+        git commit -m "release files YYYY-MM-DD"
+        git push -u origin release_YYYY-MM-DD
 
-Note that the versionIRI value automatically will be added, and will
-end with YYYY-MM-DD, as per OBO guidelines.
+    The diff is large (the files are reserialised); review the summary, not every line.
 
-Commit and push these files.
+5. After the PR is merged, make a GitHub release from `main`
+    (https://github.com/VirtualFlyBrain/vfb-scRNAseq-gene-annotations/releases/new):
 
-    git commit -a
+    * tag `vYYYY-MM-DD`: the lowercase `v` is required and the date must match the
+      `owl:versionIRI` of the release files. It cannot be changed afterwards.
+    * title `YYYY-MM-DD`; notes saying what changed.
+    * attach the three release files: `VFB_scRNAseq_genes.owl`,
+      `VFB_scRNAseq_genes-base.owl` and `VFB_scRNAseq_genes-full.owl`.
 
-And type a brief description of the release in the editor window
+    No more than one release per day.
 
-Finally type:
+6. Put it on VFB: run the `scrnaseq-publish` Argo workflow (VirtualFlyBrain/vfb-k8s
+    `apps/pipeline/workflowtemplates/scrnaseq-publish.yaml`), which copies
+    `VFB_scRNAseq_genes.owl` from this repo's `main` (parameter `genes-ref`) into
+    VFB's public OWL directory, along with vfb-scRNAseq's dataset files:
 
-    git push origin master
+        argo -n pipeline submit --from wftmpl/scrnaseq-publish
 
-IMMEDIATELY AFTERWARDS (do *not* make further modifications) go here:
-
- * https://github.com/VirtualFlyBrain/vfb-scRNAseq-gene-annotations/releases
- * https://github.com/VirtualFlyBrain/vfb-scRNAseq-gene-annotations/releases/new
-
-__IMPORTANT__: The value of the "Tag version" field MUST be
-
-    vYYYY-MM-DD
-
-The initial lowercase "v" is REQUIRED. The YYYY-MM-DD *must* match
-what is in the `owl:versionIRI` of the derived VFB_scRNAseq_genes.owl (`data-version` in
-VFB_scRNAseq_genes.obo). This will be today's date.
-
-This cannot be changed after the fact, be sure to get this right!
-
-Release title should be YYYY-MM-DD, optionally followed by a title (e.g. "january release")
-
-You can also add release notes (this can also be done after the fact). These are in markdown format.
-In future we will have better tools for auto-generating release notes.
-
-Then click "publish release"
-
-__IMPORTANT__: NO MORE THAN ONE RELEASE PER DAY.
-
-The PURLs are already configured to pull from github. This means that
-BOTH ontology purls and versioned ontology purls will resolve to the
-correct ontologies. Try it!
-
- * http://purl.obolibrary.org/obo/VFB_scRNAseq_genes.owl <-- current ontology PURL
- * http://purl.obolibrary.org/obo/VFB_scRNAseq_genes/releases/YYYY-MM-DD.owl <-- change to the release you just made
-
-For questions on this contact Chris Mungall or email obo-admin AT obofoundry.org
+    VFB does not read the GitHub release. The next VFB data release loads the file.
 
 # Travis Continuous Integration System
 
