@@ -20,6 +20,7 @@ Declaration(Class(<http://flybase.org/reports/FBal0156731>))
 Declaration(Class(<http://flybase.org/reports/FBal0157333>))
 Declaration(Class(<http://flybase.org/reports/FBal0243701>))
 Declaration(Class(<http://flybase.org/reports/FBal0248301>))
+Declaration(Class(<http://flybase.org/reports/FBal0267792>))
 Declaration(Class(<http://flybase.org/reports/FBal0327974>))
 Declaration(Class(<http://flybase.org/reports/FBal0341663>))
 Declaration(Class(<http://flybase.org/reports/FBal0351230>))
@@ -2893,6 +2894,7 @@ Declaration(Class(<http://flybase.org/reports/FBgn0013683>))
 Declaration(Class(<http://flybase.org/reports/FBgn0013684>))
 Declaration(Class(<http://flybase.org/reports/FBgn0013685>))
 Declaration(Class(<http://flybase.org/reports/FBgn0013686>))
+Declaration(Class(<http://flybase.org/reports/FBgn0013687>))
 Declaration(Class(<http://flybase.org/reports/FBgn0013688>))
 Declaration(Class(<http://flybase.org/reports/FBgn0013689>))
 Declaration(Class(<http://flybase.org/reports/FBgn0013690>))
@@ -21854,6 +21856,16 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBal0248301> "Avic\\GFP[IVS.10xUAS.Tag:Myr(Src64B)]")
 AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBal0248301> "Avic\\GFP[IVS.10xUAS.Tag:Myr(Src64B)]")
 SubClassOf(<http://flybase.org/reports/FBal0248301> <http://purl.obolibrary.org/obo/SO_0001023>)
+
+# Class: <http://flybase.org/reports/FBal0267792> (Disc\RFP[mCherry.UAS.Tag:NLS(Unk)])
+
+AnnotationAssertion(<http://n2o.neo/custom/self_xref> <http://flybase.org/reports/FBal0267792> "FlyBase")
+AnnotationAssertion(<http://n2o.neo/property/nodeLabel> <http://flybase.org/reports/FBal0267792> "Feature")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBal0267792> "Disc\\RFP[mCherry.Scer\\UAS.T:Uuuu\\nls]")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBal0267792> "Disc\\RFP[mCherry.UAS.T:Uuuu\\nls]")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBal0267792> "Disc\\RFP[mCherry.UAS.Tag:NLS(Unk)]")
+AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBal0267792> "Disc\\RFP[mCherry.UAS.Tag:NLS(Unk)]")
+SubClassOf(<http://flybase.org/reports/FBal0267792> <http://purl.obolibrary.org/obo/SO_0001023>)
 
 # Class: <http://flybase.org/reports/FBal0327974> (Scer\GAL4[Drip-MI00887-TG4.0])
 
@@ -65219,6 +65231,7 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0011983> "transfer RNA:ser7:12Eg")
 AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBgn0011983> "tRNA:Ser-AGA-2-2")
 SubClassOf(<http://flybase.org/reports/FBgn0011983> <http://purl.obolibrary.org/obo/SO_0000704>)
+SubClassOf(<http://flybase.org/reports/FBgn0011983> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://flybase.org/reports/FBgg0000446>))
 
 # Class: <http://flybase.org/reports/FBgn0011984> (tRNA:Ser-AGA-2-4)
 
@@ -65693,6 +65706,7 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0012018> "transfer RNA:tyr1:28C")
 AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBgn0012018> "tRNA:Tyr-GTA-1-9")
 SubClassOf(<http://flybase.org/reports/FBgn0012018> <http://purl.obolibrary.org/obo/SO_0000704>)
+SubClassOf(<http://flybase.org/reports/FBgn0012018> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://flybase.org/reports/FBgg0000454>))
 
 # Class: <http://flybase.org/reports/FBgn0012024> (tRNA:Tyr-GTA-1-8)
 
@@ -67408,6 +67422,16 @@ SubClassOf(<http://flybase.org/reports/FBgn0013686> <http://purl.obolibrary.org/
 SubClassOf(<http://flybase.org/reports/FBgn0013686> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://flybase.org/reports/FBgg0000181>))
 SubClassOf(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:23300484") <http://flybase.org/reports/FBgn0013686> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002327> <http://purl.obolibrary.org/obo/GO_0003735>))
 
+# Class: <http://flybase.org/reports/FBgn0013687> (mt:ori)
+
+AnnotationAssertion(<http://n2o.neo/custom/self_xref> <http://flybase.org/reports/FBgn0013687> "FlyBase")
+AnnotationAssertion(<http://n2o.neo/property/nodeLabel> <http://flybase.org/reports/FBgn0013687> "Gene")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0013687> "mitochondrial origin")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0013687> "mt:ori")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0013687> "ori")
+AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBgn0013687> "mt:ori")
+SubClassOf(<http://flybase.org/reports/FBgn0013687> <http://purl.obolibrary.org/obo/SO_0000704>)
+
 # Class: <http://flybase.org/reports/FBgn0013688> (mt:srRNA)
 
 AnnotationAssertion(<http://n2o.neo/custom/self_xref> <http://flybase.org/reports/FBgn0013688> "FlyBase")
@@ -67503,6 +67527,7 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0013692> "trnE")
 AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBgn0013692> "mt:tRNA:Glu-TTC")
 SubClassOf(<http://flybase.org/reports/FBgn0013692> <http://purl.obolibrary.org/obo/SO_0000704>)
+SubClassOf(<http://flybase.org/reports/FBgn0013692> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://flybase.org/reports/FBgg0000460>))
 
 # Class: <http://flybase.org/reports/FBgn0013693> (mt:tRNA:Phe-GAA)
 
@@ -88946,6 +88971,7 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0026163> "transfer RNA:Lysine-TTT 2-2")
 AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBgn0026163> "tRNA:Lys-TTT-2-2")
 SubClassOf(<http://flybase.org/reports/FBgn0026163> <http://purl.obolibrary.org/obo/SO_0000704>)
+SubClassOf(<http://flybase.org/reports/FBgn0026163> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://flybase.org/reports/FBgg0000439>))
 
 # Class: <http://flybase.org/reports/FBgn0026164> (tRNA:Lys-TTT-2-3)
 
@@ -205084,6 +205110,7 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0050212> "transfer RNA:CR30212")
 AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBgn0050212> "tRNA:Arg-CCT-1-2")
 SubClassOf(<http://flybase.org/reports/FBgn0050212> <http://purl.obolibrary.org/obo/SO_0000704>)
+SubClassOf(<http://flybase.org/reports/FBgn0050212> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://flybase.org/reports/FBgg0000419>))
 
 # Class: <http://flybase.org/reports/FBgn0050215> (tRNA:Ile-AAT-1-9)
 
@@ -205253,6 +205280,7 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0050231> "transfer RNA:Phenylalanine-GAA 1-5")
 AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBgn0050231> "tRNA:Phe-GAA-1-5")
 SubClassOf(<http://flybase.org/reports/FBgn0050231> <http://purl.obolibrary.org/obo/SO_0000704>)
+SubClassOf(<http://flybase.org/reports/FBgn0050231> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://flybase.org/reports/FBgg0000441>))
 
 # Class: <http://flybase.org/reports/FBgn0050232> (tRNA:Ala-TGC-1-1)
 
@@ -209527,6 +209555,7 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0051282> "transfer RNA:Threonine-AGT 1-4")
 AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBgn0051282> "tRNA:Thr-AGT-1-4")
 SubClassOf(<http://flybase.org/reports/FBgn0051282> <http://purl.obolibrary.org/obo/SO_0000704>)
+SubClassOf(<http://flybase.org/reports/FBgn0051282> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://flybase.org/reports/FBgg0000450>))
 
 # Class: <http://flybase.org/reports/FBgn0051286> (CG31286)
 
@@ -211413,6 +211442,7 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBgn0051588> "transfer RNA:Phenylalanine-GAA 1-6")
 AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBgn0051588> "tRNA:Phe-GAA-1-6")
 SubClassOf(<http://flybase.org/reports/FBgn0051588> <http://purl.obolibrary.org/obo/SO_0000704>)
+SubClassOf(<http://flybase.org/reports/FBgn0051588> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000050> <http://flybase.org/reports/FBgg0000441>))
 
 # Class: <http://flybase.org/reports/FBgn0051591> (tRNA:Val-AAC-1-2)
 
