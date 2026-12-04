@@ -88,22 +88,27 @@ $(TMPDIR)/FB_entities.owl: get_vfb_code install_requirements $(TMPDIR)/FB_entity
 		--output $@ &&\
 	echo "\nFlyBase stock, strain and genotype entities updated\n"
 
-# DOWNLOAD MANUALLY USING BROWSER:
-# 1. gene groups obo file
-# https://svn.flybase.org/flybase/release_browse_lists/<latest FB release>/ > tmp/gene_groups.obo
-# then make components/gene_groups.obo
-# from https://s3ftp.flybase.org/releases/current/precomputed_files/:
-# all dated now (`current` in url doesn't work)
-# 2. mapped FBgns
-# https://s3ftp.flybase.org/releases/current/precomputed_files/genes/fbgn_fbtr_fbpp_<current>.tsv.gz > tmp/fbgn_fbtr_fbpp.tsv.gz
-# 3. GAF
-# https://s3ftp.flybase.org/releases/current/precomputed_files/go/gene_association.fb.gz > tmp/gene_association.tsv.gz
-# 4. GG data
-# https://s3ftp.flybase.org/releases/current/precomputed_files/genes/gene_group_data_<current>.tsv.gz > tmp/gene_group_data.tsv.gz
-# scripted download from s3ftp doesn't work
-# wget -O $(TMPDIR)/FBgns.tsv.gz https://s3ftp.flybase.org/releases/current/precomputed_files/genes/fbgn_fbtr_fbpp_fb_2025_02.tsv.gz
+# FlyBase files, updated for each FlyBase release (see README-editors.md):
+# 1. gene groups obo file: DOWNLOAD MANUALLY (svn login needed) from
+#    https://svn.flybase.org/flybase/release_browse_lists/<FB release>/ > tmp/gene_groups.obo
+#    then make components/gene_groups.obo
+# 2-4. mapped FBgns, GAF and gene group data, from the release's precomputed files:
+#    sh run.sh make fb_downloads FB_RELEASE=FB2026_04
+#    The build unzips each downloaded .tsv.gz over the previous .tsv.
+FB_RELEASE ?=
+FB_FILES = https://s3ftp.flybase.org/releases/$(FB_RELEASE)/precomputed_files
+
+.PHONY: fb_downloads
+fb_downloads: | $(TMPDIR)
+	test -n "$(FB_RELEASE)" || { echo "set FB_RELEASE, e.g. make fb_downloads FB_RELEASE=FB2026_04"; exit 1; }
+	fb=$$(echo $(FB_RELEASE) | sed 's/^FB/fb_/') &&\
+	wget -nv -O $(TMPDIR)/fbgn_fbtr_fbpp.tsv.gz $(FB_FILES)/genes/fbgn_fbtr_fbpp_$$fb.tsv.gz &&\
+	wget -nv -O $(TMPDIR)/gene_association.tsv.gz $(FB_FILES)/go/gene_association.fb.gz &&\
+	wget -nv -O $(TMPDIR)/gene_group_data.tsv.gz $(FB_FILES)/genes/gene_group_data_$$fb.tsv.gz &&\
+	for f in fbgn_fbtr_fbpp gene_association gene_group_data; do \
+	  printf '%s: ' $$f; gzip -dc $(TMPDIR)/$$f.tsv.gz | grep -m1 -oiE "fb_[0-9]{4}_[0-9]{2}|date-generated: .*"; done
 $(TMPDIR)/mapped_FBgn_list.txt: setup_venv $(TMPDIR)/vfb-RNAseq-genes.txt | $(TMPDIR)
-	test -f $(TMPDIR)/fbgn_fbtr_fbpp.tsv || gzip -df $(TMPDIR)/fbgn_fbtr_fbpp.tsv.gz &&\
+	{ test ! -f $(TMPDIR)/fbgn_fbtr_fbpp.tsv.gz || gzip -df $(TMPDIR)/fbgn_fbtr_fbpp.tsv.gz; } &&\
 	my-venv/bin/python3 $(SCRIPTSDIR)/process_FBgn.py &&\
 	echo "\nMapped FBgn list updated\n"
 
@@ -115,7 +120,7 @@ $(TMPDIR)/FBgns.owl: get_vfb_code install_requirements $(TMPDIR)/mapped_FBgn_lis
 	echo "\nFBgn annotations updated\n"
 
 $(TMPDIR)/GO_annotations.owl: setup_venv $(TMPDIR)/vfb-RNAseq-genes.txt
-	test -f $(TMPDIR)/gene_association.tsv || gzip -df $(TMPDIR)/gene_association.tsv.gz &&\
+	{ test ! -f $(TMPDIR)/gene_association.tsv.gz || gzip -df $(TMPDIR)/gene_association.tsv.gz; } &&\
 	my-venv/bin/python3 $(SCRIPTSDIR)/process_GO.py &&\
 	$(ROBOT) query --input-iri http://purl.obolibrary.org/obo/go.owl \
 		--query $(SPARQLDIR)/GO_subclasses.sparql $(TMPDIR)/GO_subclasses.tsv &&\
@@ -126,7 +131,7 @@ $(TMPDIR)/GO_annotations.owl: setup_venv $(TMPDIR)/vfb-RNAseq-genes.txt
 	echo "\nGO annotations updated\n"
 
 $(TMPDIR)/GG_annotations.owl: setup_venv $(TMPDIR)/vfb-RNAseq-genes.txt
-	test -f $(TMPDIR)/gene_group_data.tsv || gzip -df $(TMPDIR)/gene_group_data.tsv.gz &&\
+	{ test ! -f $(TMPDIR)/gene_group_data.tsv.gz || gzip -df $(TMPDIR)/gene_group_data.tsv.gz; } &&\
 	my-venv/bin/python3 $(SCRIPTSDIR)/process_GG.py &&\
 	$(ROBOT) query --input $(COMPONENTSDIR)/gene_groups.obo \
 		--query $(SPARQLDIR)/GG_subclasses.sparql $(TMPDIR)/GG_subclasses.tsv &&\
