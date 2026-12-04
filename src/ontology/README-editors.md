@@ -84,6 +84,18 @@ You need [docker](https://www.docker.com/get-docker) (for the ODK image, which
 [run.sh](run.sh) wraps) and access to FlyBase Chado (VFB's copy, else
 chado.flybase.org).
 
+**For a new FlyBase release**, first replace the FlyBase files the build reads from
+`src/ontology/tmp/` (vfb-scRNAseq's weekly release check opens an issue for each FlyBase
+release, listing these steps and any ids that changed):
+
+* gene groups OBO: download it by hand (svn login needed) from the release's folder in
+  https://svn.flybase.org/flybase/release_browse_lists/ to `tmp/gene_groups.obo`, then
+  run `sh run.sh make components/gene_groups.obo`.
+* the gene/transcript mapping, GO annotations and gene group data:
+  `sh run.sh make fb_downloads FB_RELEASE=FB2026_04` (the new release's name). It prints
+  the release (for the GO file, the date generated) from each file's header; check it is
+  the new one. The build unzips each downloaded `.tsv.gz` over the previous `.tsv`.
+
 1. Branch from an up-to-date `main`, named for the date:
 
         git checkout main && git pull
