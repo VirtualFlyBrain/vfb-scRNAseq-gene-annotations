@@ -140,12 +140,15 @@ release, listing these steps and any ids that changed):
 
     No more than one release per day.
 
-6. Put it on VFB: run the `scrnaseq-publish` Argo workflow (VirtualFlyBrain/vfb-k8s
-    `apps/pipeline/workflowtemplates/scrnaseq-publish.yaml`), which copies
-    `VFB_scRNAseq_genes.owl` from this repo's `main` (parameter `genes-ref`) into
-    VFB's public OWL directory, along with vfb-scRNAseq's dataset files:
+6. Put it on VFB: run the `genes-publish` Argo workflow (VirtualFlyBrain/vfb-k8s
+    `apps/pipeline/workflowtemplates/genes-publish.yaml`), which copies
+    `VFB_scRNAseq_genes.owl` from this repo's `main` (parameter `ref`) into VFB's public
+    OWL directory:
 
-        argo -n pipeline submit --from wftmpl/scrnaseq-publish
+        argo -n pipeline submit --from wftmpl/genes-publish
+
+    It refuses a file under half the size of the published one (`-p allow-shrink=true` if
+    that is intended).
 
     VFB does not read the GitHub release. The next VFB data release loads the file.
 
