@@ -7,8 +7,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 
 Ontology(<http://purl.obolibrary.org/obo/VFB_scRNAseq_genes/imports/merged_import.owl>
-<http://purl.obolibrary.org/obo/VFB_scRNAseq_genes/releases/2026-12-05/imports/merged_import.owl>
-Annotation(owl:versionInfo "2026-12-05")
+<http://purl.obolibrary.org/obo/VFB_scRNAseq_genes/releases/2026-12-07/imports/merged_import.owl>
+Annotation(owl:versionInfo "2026-12-07")
 
 Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000002>))
 Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000003>))

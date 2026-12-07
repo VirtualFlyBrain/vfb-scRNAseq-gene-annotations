@@ -12,13 +12,13 @@
      xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#"
      xmlns:property="http://n2o.neo/property/">
     <owl:Ontology rdf:about="http://purl.obolibrary.org/obo/VFB_scRNAseq_genes/VFB_scRNAseq_genes-full.owl">
-        <owl:versionIRI rdf:resource="http://purl.obolibrary.org/obo/VFB_scRNAseq_genes/releases/2026-12-05/VFB_scRNAseq_genes-full.owl"/>
+        <owl:versionIRI rdf:resource="http://purl.obolibrary.org/obo/VFB_scRNAseq_genes/releases/2026-12-07/VFB_scRNAseq_genes-full.owl"/>
         <terms:contributor>http://orcid.org/0000-0002-1373-1705</terms:contributor>
         <terms:description>An ontology of genes present in Drosophila melanogaster scRNAseq data. Gene annotations include gene groups and GO molecular function annotations taken from FlyBase.</terms:description>
         <terms:license>https://creativecommons.org/licenses/by/4.0/</terms:license>
         <terms:title>VFB scRNAseq Gene Annotations Ontology</terms:title>
-        <oboInOwl:date>05:12:2026 21:59</oboInOwl:date>
-        <owl:versionInfo>2026-12-05</owl:versionInfo>
+        <oboInOwl:date>07:12:2026 17:46</oboInOwl:date>
+        <owl:versionInfo>2026-12-07</owl:versionInfo>
     </owl:Ontology>
     
 
@@ -1226,6 +1226,19 @@ A and B can be physically interacting but not necessarily. Immediately upstream 
         <oboInOwl:hasExactSynonym>Mmus\Cd8a[FRT.UAS.cHa.GFP]</oboInOwl:hasExactSynonym>
         <oboInOwl:hasExactSynonym>Mmus\Cd8a[Scer\FRT.Scer\UAS.cHa.T:Avic\GFP]</oboInOwl:hasExactSynonym>
         <rdfs:label>Mmus\Cd8a[FRT.UAS.cHa.GFP]</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://flybase.org/reports/FBal0248274 -->
+
+    <owl:Class rdf:about="http://flybase.org/reports/FBal0248274">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/SO_0001023"/>
+        <custom:self_xref>FlyBase</custom:self_xref>
+        <property:nodeLabel>Feature</property:nodeLabel>
+        <oboInOwl:hasExactSynonym>Mmus\Cd8a[IVS.10xScer\UAS.T:Avic\GFP]</oboInOwl:hasExactSynonym>
+        <oboInOwl:hasExactSynonym>Mmus\Cd8a[IVS.10xUAS.GFP]</oboInOwl:hasExactSynonym>
+        <rdfs:label>Mmus\Cd8a[IVS.10xUAS.GFP]</rdfs:label>
     </owl:Class>
     
 
