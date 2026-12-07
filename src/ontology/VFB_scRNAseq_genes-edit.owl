@@ -20,6 +20,7 @@ Declaration(Class(<http://flybase.org/reports/FBal0147425>))
 Declaration(Class(<http://flybase.org/reports/FBal0156731>))
 Declaration(Class(<http://flybase.org/reports/FBal0157333>))
 Declaration(Class(<http://flybase.org/reports/FBal0243701>))
+Declaration(Class(<http://flybase.org/reports/FBal0248274>))
 Declaration(Class(<http://flybase.org/reports/FBal0248301>))
 Declaration(Class(<http://flybase.org/reports/FBal0267792>))
 Declaration(Class(<http://flybase.org/reports/FBal0270208>))
@@ -21887,6 +21888,15 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBal0243701> "Mmus\\Cd8a[Scer\\FRT.Scer\\UAS.cHa.T:Avic\\GFP]")
 AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBal0243701> "Mmus\\Cd8a[FRT.UAS.cHa.GFP]")
 SubClassOf(<http://flybase.org/reports/FBal0243701> <http://purl.obolibrary.org/obo/SO_0001023>)
+
+# Class: <http://flybase.org/reports/FBal0248274> (Mmus\Cd8a[IVS.10xUAS.GFP])
+
+AnnotationAssertion(<http://n2o.neo/custom/self_xref> <http://flybase.org/reports/FBal0248274> "FlyBase")
+AnnotationAssertion(<http://n2o.neo/property/nodeLabel> <http://flybase.org/reports/FBal0248274> "Feature")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBal0248274> "Mmus\\Cd8a[IVS.10xScer\\UAS.T:Avic\\GFP]")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://flybase.org/reports/FBal0248274> "Mmus\\Cd8a[IVS.10xUAS.GFP]")
+AnnotationAssertion(rdfs:label <http://flybase.org/reports/FBal0248274> "Mmus\\Cd8a[IVS.10xUAS.GFP]")
+SubClassOf(<http://flybase.org/reports/FBal0248274> <http://purl.obolibrary.org/obo/SO_0001023>)
 
 # Class: <http://flybase.org/reports/FBal0248301> (Avic\GFP[IVS.10xUAS.Tag:Myr(Src64B)])
 
